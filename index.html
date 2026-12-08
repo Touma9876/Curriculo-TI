@@ -754,7 +754,7 @@ j<!DOCTYPE html>
            ========================================================================== */
         const STORAGE_KEY = 'curriculo_suporte_tecnico_v1';
         // Depois de publicar o Cloudflare Worker, cole aqui o endereço dele.
-        const PUBLISH_API_URL = 'COLE_AQUI_A_URL_DO_CLOUDFLARE_WORKER';
+        const PUBLISH_API_URL = 'https://curriculo-publicador.pedrosawylker123.workers.dev';
         const PUBLIC_DATA_URL = 'https://raw.githubusercontent.com/touma9876/Curriculo-TI/main/dados-publicados.json';
         const ADMIN_PASS = '1234';
         let isEditMode = false;
@@ -887,7 +887,7 @@ j<!DOCTYPE html>
                 showToast('Entre no modo de edição antes de publicar.', 'error');
                 return;
             }
-            if (!PUBLISH_API_URL.startsWith('https://') || PUBLISH_API_URL.includes('https://curriculo-publicador.pedrosawylker123.workers.dev/')) {
+            if (!PUBLISH_API_URL.startsWith('https://') || PUBLISH_API_URL.includes('COLE_AQUI_A_URL_DO_CLOUDFLARE_WORKER')) {
                 showToast('Falta configurar o endereço do Cloudflare Worker.', 'error');
                 return;
             }
