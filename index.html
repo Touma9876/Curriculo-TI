@@ -893,12 +893,14 @@
             }
             const button = document.querySelector('button[onclick="publishToGitHub()"]');
             const original = button.innerHTML;
+            const publishPassword = prompt('Digite a senha de publicação configurada no Cloudflare:');
+            if (!publishPassword) return;
             button.disabled = true;
             button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Publicando...';
             try {
                 const response = await fetch(PUBLISH_API_URL, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + publishPassword },
                     body: JSON.stringify({ state: appState })
                 });
                 const result = await response.json().catch(() => ({}));
