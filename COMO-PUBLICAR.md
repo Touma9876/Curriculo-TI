@@ -17,7 +17,10 @@ O botão **Publicar para todos** envia o conteúdo editado para o GitHub. O toke
 5. Nas configurações do Worker, abra **Settings** → **Variables and Secrets** e adicione um secret:
    - Nome: `GITHUB_TOKEN`
    - Valor: o token criado no passo 1.
-6. Salve e copie o endereço público do Worker (termina em `.workers.dev`).
+6. Na mesma tela, adicione outro secret:
+   - Nome: `PUBLISH_PASSWORD`
+   - Valor: crie uma senha forte, diferente da senha simples do botão Editar.
+7. Salve e copie o endereço público do Worker (termina em `.workers.dev`).
 
 ## 3. Ligar o site ao Worker
 1. No GitHub, abra o arquivo `index.html`.
