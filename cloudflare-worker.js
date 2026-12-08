@@ -14,7 +14,7 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
       'Vary': 'Origin'
     };
 
@@ -22,6 +22,10 @@ export default {
     if (origin !== ALLOWED_ORIGIN) return json({ error: 'Origem não autorizada.' }, 403, cors);
     if (request.method !== 'POST') return json({ error: 'Use POST para publicar.' }, 405, cors);
     if (!env.GITHUB_TOKEN) return json({ error: 'Token do GitHub não configurado no Worker.' }, 500, cors);
+    if (!env.PUBLISH_PASSWORD) return json({ error: 'Senha de publicação não configurada no Worker.' }, 500, cors);
+    if (request.headers.get('Authorization') !== 'Bearer ' + env.PUBLISH_PASSWORD) {
+      return json({ error: 'Senha de publicação incorreta.' }, 401, cors);
+    }
 
     try {
       const body = await request.json();
