@@ -250,6 +250,9 @@
                 </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
+                <button onclick="publishToGitHub()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-500 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> Publicar para todos
+                </button>
                 <button onclick="exportDataJSON()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 text-white hover:bg-blue-500 transition-colors flex items-center gap-1.5">
                     <i class="fa-solid fa-download"></i> Backup JSON
                 </button>
@@ -750,6 +753,9 @@
            ESTADO GLOBAL E DADOS PADRÃO (COM PLACEHOLDERS PARA O ALUNO PREENCHER)
            ========================================================================== */
         const STORAGE_KEY = 'curriculo_suporte_tecnico_v1';
+        // Depois de publicar o Cloudflare Worker, cole aqui o endereço dele.
+        const PUBLISH_API_URL = 'COLE_AQUI_A_URL_DO_CLOUDFLARE_WORKER';
+        const PUBLIC_DATA_URL = 'https://raw.githubusercontent.com/touma9876/Curriculo-TI/main/dados-publicados.json';
         const ADMIN_PASS = '1234';
         let isEditMode = false;
         let currentSkillFilter = 'Todos';
@@ -855,6 +861,54 @@
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             } catch (e) {
                 showToast('Aviso: Não foi possível salvar no navegador.', 'error');
+            }
+        }
+
+        // Carrega a última versão publicada para que todos vejam o mesmo conteúdo.
+        async function loadPublishedState() {
+            try {
+                const response = await fetch(PUBLIC_DATA_URL + '?t=' + Date.now(), { cache: 'no-store' });
+                if (!response.ok) return;
+                const published = await response.json();
+                appState = {
+                    ...appState,
+                    ...published,
+                    fields: { ...(appState.fields || {}), ...(published.fields || {}) }
+                };
+                saveState();
+            } catch (error) {
+                console.warn('Não foi possível carregar a versão publicada:', error);
+            }
+        }
+
+        // Envia o conteúdo atual ao Worker, que grava o arquivo no GitHub sem expor o token.
+        async function publishToGitHub() {
+            if (!isEditMode) {
+                showToast('Entre no modo de edição antes de publicar.', 'error');
+                return;
+            }
+            if (!PUBLISH_API_URL.startsWith('https://') || PUBLISH_API_URL.includes('COLE_AQUI')) {
+                showToast('Falta configurar o endereço do Cloudflare Worker.', 'error');
+                return;
+            }
+            const button = document.querySelector('button[onclick="publishToGitHub()"]');
+            const original = button.innerHTML;
+            button.disabled = true;
+            button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Publicando...';
+            try {
+                const response = await fetch(PUBLISH_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ state: appState })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(result.error || 'Falha ao publicar.');
+                showToast('Publicado! As outras pessoas verão as alterações após atualizar o site.', 'success');
+            } catch (error) {
+                showToast('Não foi possível publicar: ' + error.message, 'error');
+            } finally {
+                button.disabled = false;
+                button.innerHTML = original;
             }
         }
 
@@ -1611,7 +1665,8 @@
         /* ==========================================================================
            INICIALIZAÇÃO NO WINDOW.ONLOAD
            ========================================================================== */
-        window.onload = function () {
+        window.onload = async function () {
+            await loadPublishedState();
             hydrateAllContent();
             initNeuralCanvas();
             initScrollReveal();
