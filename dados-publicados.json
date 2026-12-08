@@ -1,0 +1,96 @@
+{
+  "theme": "light",
+  "profilePhoto": "https://instagram.fbfh1-2.fna.fbcdn.net/v/t51.2885-19/466704650_9016245215061153_1885145742025512250_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=GApZ0RuhZEAtOgggADpVRX8QYikabkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=mtp09bvHlVMQ7kNvwGLRW21&_nc_oc=AdqaaPG3FmNquRC2TnT5Xzs5GxFfO-COZnQjzetQvGnGP0C-88_Cq4SUbhg3-coCORI&_nc_zt=24&_nc_ht=instagram.fbfh1-2.fna&_nc_ss=7b7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUCvjUmZ669X2whkM7DbZGR35xgtZhVeu29cyYlA3re9A&oe=6B1894EF",
+  "videoUrl": "https://youtu.be/R2kgUMyjAZw",
+  "fields": {
+    "hero_name": "Wylker Kelvin de Omena Pedrosa",
+    "hero_badge": "Status: Disponível para Oportunidades em TI",
+    "hero_role": "Operador de Suporte Técnico em TI",
+    "hero_objective": "Aprender cada dia mais e ajudar a todos que eu possa, quero evoluir como pessoa e profissional.",
+    "hud_spec": "Suporte N1/N2 & Redes",
+    "hud_edu": "Operador de suporte técnico em TI / SENAI",
+    "hud_loc": "Sertãozinho / SP",
+    "video_section_desc": "Segue abaixo um vídeo em que me apresento e falo um pouco sobre mim.",
+    "video_transcript": "\n",
+    "contact_subtitle": "\n",
+    "contact_email": "pedrosawylker123@gmail.com",
+    "contact_phone": "(16) 99398-6281",
+    "contact_linkedin": "linkedin.com/in/wylker-pedrosa",
+    "contact_github": "github.com/touma9876"
+  },
+  "timeline": [
+    {
+      "id": "tl-1",
+      "period": "01",
+      "title": " Fundamentos de Hardware & Arquitetura",
+      "description": "Nesta parte aprendi como funciona totalmente um computador por dentro, como resolver os possíveis problemas, como fazer manutenções e concertos e também a montagem dos computadores."
+    },
+    {
+      "id": "tl-2",
+      "period": "02",
+      "title": "Sistemas Operacionais & Redes Locais",
+      "description": "Instalação e configuração de sistemas operacionais como Windows e Linux e como fazer o cabeamento e configuração de redes de internet."
+    },
+    {
+      "id": "tl-3",
+      "period": "03",
+      "title": "Segurança da Informação & Atendimento HelpDesk",
+      "description": "Abertura de chamados, como evitar virus e boas praticas que devemos ter ao usar os computadores."
+    }
+  ],
+  "skills": [
+    {
+      "id": "sk-1",
+      "category": "Hardware",
+      "icon": "fa-microchip",
+      "title": "Hardware & Manutenção",
+      "description": " montagem de desktops, upgrades de SSD/RAM, limpeza preventiva, diagnóstico de falhas."
+    },
+    {
+      "id": "sk-2",
+      "category": "Redes",
+      "icon": "fa-network-wired",
+      "title": "Redes & Conectividade",
+      "description": " DNS, crimpagem de cabos RJ-45, configuração de roteadores e Wi-Fi.]"
+    },
+    {
+      "id": "sk-3",
+      "category": "Sistemas",
+      "icon": "fa-desktop",
+      "title": "[Sistemas Operacionais",
+      "description": "Windows 10/11, distribuições Linux, formatação, particionamento, linha de comando."
+    },
+    {
+      "id": "sk-4",
+      "category": "Segurança",
+      "icon": "fa-shield-halved",
+      "title": "Segurança da Informação",
+      "description": "remoção de malwares, políticas de senhas, prevenção contra phishing, rotinas de backup."
+    },
+    {
+      "id": "sk-5",
+      "category": "Suporte",
+      "icon": "fa-headset",
+      "title": "Suporte ao Usuário & HelpDesk",
+      "description": "atendimento N1/N2, acesso remoto, registro de chamados, comunicação clara e empatia."
+    }
+  ],
+  "projects": [
+    {
+      "id": "pj-1",
+      "title": "Projeto 01: Cabeamento de uma sala de aula",
+      "description": "fiz o cabeamento e a montagem da rede em um switch para uma sala de aula.",
+      "tools": "Ferramentas: testadores de cabor RJ-45, crimpadore, cabos rj-45",
+      "evidenceUrl": "",
+      "evidenceLabel": "[Link ou Print da Evidência]"
+    },
+    {
+      "id": "pj-2",
+      "title": "Projeto 02: instalação e configuração do windows nos computadores",
+      "description": "Fiz a instalação dos computadores na sala e após isto coloquei windows em todos os computadores.",
+      "tools": "Ferramentas: pendrive e Imagem do windows 11",
+      "evidenceUrl": "",
+      "evidenceLabel": "[Link ou Print da Evidência]"
+    }
+  ]
+}
